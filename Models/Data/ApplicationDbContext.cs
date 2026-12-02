@@ -15,10 +15,27 @@ namespace DogBreedsApp.Data
         public DbSet<DogBreed> DogBreeds { get; set; } = null!;
         public DbSet<BreedGroup> BreedGroups { get; set; } = null!;
         public DbSet<CareRequirement> CareRequirements { get; set; } = null!;
+        public DbSet<Review> Reviews { get; set; } = null!;
+        public DbSet<FavoriteBreed> FavoriteBreeds { get; set; } = null!;
+        public DbSet<HealthTip> HealthTips { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<FavoriteBreed>()
+                .HasKey(fb => new { fb.UserId, fb.DogBreedId });
+
+            modelBuilder.Entity<FavoriteBreed>()
+                .HasOne(fb => fb.User)
+                .WithMany()
+                .HasForeignKey(fb => fb.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<FavoriteBreed>()
+                .HasOne(fb => fb.DogBreed)
+                .WithMany()
+                .HasForeignKey(fb => fb.DogBreedId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<BreedGroup>().HasData(
                 new BreedGroup { Id = 1, Name = "Sporting & Retrievers", Description = "Active and alert dogs known for retrieving game and field work." },
@@ -52,7 +69,6 @@ namespace DogBreedsApp.Data
                     SpecialDietNotes = "Sensitive stomach, prevent overfeeding"
                 }
             );
-
             modelBuilder.Entity<DogBreed>().HasData(
                 new DogBreed
                 {
@@ -257,6 +273,45 @@ namespace DogBreedsApp.Data
                     ImageUrl = "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a",
                     BreedGroupId = 1,
                     CareRequirementId = 1
+                }
+            );
+
+            modelBuilder.Entity<HealthTip>().HasData(
+                new HealthTip
+                {
+                    Id = 1,
+                    Title = "Правилно хранене според възрастта и активността",
+                    Content = "Балансираната диета е основата на дългия и здравословен живот на всяко куче. Активните работни и ловни породи се нуждаят от по-високо съдържание на протеини, докато по-малките домашни кучета са склонни към наднормено тегло и изискват прецизно дозиране на порциите. Винаги осигурявайте достъп до прясна вода.",
+                    Category = "Хранене",
+                    PublishedOn = new DateTime(2026, 11, 15, 10, 0, 0, DateTimeKind.Utc),
+                    DogBreedId = 1
+                },
+                new HealthTip
+                {
+                    Id = 2,
+                    Title = "Грижа за козината и кожата през сезоните",
+                    Content = "Редовното разресване премахва мъртвите косми, подобрява кръвообращението и предотвратява заплитането. При дългокосмести породи като Афганска хрътка и Померан разресването е необходимо поне 3-4 пъти седмично, особено по време на пролетното и есенното линеене.",
+                    Category = "Груминг",
+                    PublishedOn = new DateTime(2026, 11, 18, 14, 30, 0, DateTimeKind.Utc),
+                    DogBreedId = 10
+                },
+                new HealthTip
+                {
+                    Id = 3,
+                    Title = "Профилактични прегледи и годишни ваксинации",
+                    Content = "Годишният ветеринарен преглед помага за ранно откриване на здравословни проблеми. Не пропускайте редовното обезпаразитяване срещу вътрешни и външни паразити, както и задължителните годишни ваксини, които предпазват кучето от сериозни вирусни заболявания.",
+                    Category = "Профилактика",
+                    PublishedOn = new DateTime(2026, 11, 22, 9, 15, 0, DateTimeKind.Utc),
+                    DogBreedId = null
+                },
+                new HealthTip
+                {
+                    Id = 4,
+                    Title = "Умствена стимулация и физически упражнения",
+                    Content = "Високоенергийните породи като Немска овчарка, Хъски и Доберман имат нужда не само от дълги разходки, но и от команди, игри за търсене и обучение. Липсата на активност често води до скука и нежелано поведение у дома.",
+                    Category = "Обучение и спорт",
+                    PublishedOn = new DateTime(2026, 11, 25, 16, 45, 0, DateTimeKind.Utc),
+                    DogBreedId = 2
                 }
             );
         }

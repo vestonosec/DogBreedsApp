@@ -371,6 +371,132 @@ namespace DogBreedsApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DogBreedsApp.Models.FavoriteBreed", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("DogBreedId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AddedOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "DogBreedId");
+
+                    b.HasIndex("DogBreedId");
+
+                    b.ToTable("FavoriteBreeds");
+                });
+
+            modelBuilder.Entity("DogBreedsApp.Models.HealthTip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(3000)
+                        .HasColumnType("nvarchar(3000)");
+
+                    b.Property<int?>("DogBreedId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PublishedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DogBreedId");
+
+                    b.ToTable("HealthTips");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Category = "Хранене",
+                            Content = "Балансираната диета е основата на дългия и здравословен живот на всяко куче. Активните работни и ловни породи се нуждаят от по-високо съдържание на протеини, докато по-малките домашни кучета са склонни към наднормено тегло и изискват прецизно дозиране на порциите. Винаги осигурявайте достъп до прясна вода.",
+                            DogBreedId = 1,
+                            PublishedOn = new DateTime(2026, 11, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "Правилно хранене според възрастта и активността"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Category = "Груминг",
+                            Content = "Редовното разресване премахва мъртвите косми, подобрява кръвообращението и предотвратява заплитането. При дългокосмести породи като Афганска хрътка и Померан разресването е необходимо поне 3-4 пъти седмично, особено по време на пролетното и есенното линеене.",
+                            DogBreedId = 10,
+                            PublishedOn = new DateTime(2026, 11, 18, 14, 30, 0, 0, DateTimeKind.Utc),
+                            Title = "Грижа за козината и кожата през сезоните"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Профилактика",
+                            Content = "Годишният ветеринарен преглед помага за ранно откриване на здравословни проблеми. Не пропускайте редовното обезпаразитяване срещу вътрешни и външни паразити, както и задължителните годишни ваксини, които предпазват кучето от сериозни вирусни заболявания.",
+                            PublishedOn = new DateTime(2026, 11, 22, 9, 15, 0, 0, DateTimeKind.Utc),
+                            Title = "Профилактични прегледи и годишни ваксинации"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Обучение и спорт",
+                            Content = "Високоенергийните породи като Немска овчарка, Хъски и Доберман имат нужда не само от дълги разходки, но и от команди, игри за търсене и обучение. Липсата на активност често води до скука и нежелано поведение у дома.",
+                            DogBreedId = 2,
+                            PublishedOn = new DateTime(2026, 11, 25, 16, 45, 0, 0, DateTimeKind.Utc),
+                            Title = "Умствена стимулация и физически упражнения"
+                        });
+                });
+
+            modelBuilder.Entity("DogBreedsApp.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DogBreedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DogBreedId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reviews");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -516,10 +642,12 @@ namespace DogBreedsApp.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("ProviderKey")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
@@ -556,10 +684,12 @@ namespace DogBreedsApp.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<string>("Value")
                         .HasColumnType("nvarchar(max)");
@@ -586,6 +716,53 @@ namespace DogBreedsApp.Migrations
                     b.Navigation("BreedGroup");
 
                     b.Navigation("CareRequirement");
+                });
+
+            modelBuilder.Entity("DogBreedsApp.Models.FavoriteBreed", b =>
+                {
+                    b.HasOne("DogBreedsApp.Models.DogBreed", "DogBreed")
+                        .WithMany()
+                        .HasForeignKey("DogBreedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DogBreed");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DogBreedsApp.Models.HealthTip", b =>
+                {
+                    b.HasOne("DogBreedsApp.Models.DogBreed", "DogBreed")
+                        .WithMany()
+                        .HasForeignKey("DogBreedId");
+
+                    b.Navigation("DogBreed");
+                });
+
+            modelBuilder.Entity("DogBreedsApp.Models.Review", b =>
+                {
+                    b.HasOne("DogBreedsApp.Models.DogBreed", "DogBreed")
+                        .WithMany()
+                        .HasForeignKey("DogBreedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DogBreed");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
