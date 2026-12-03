@@ -1,0 +1,40 @@
+﻿@model DogBreedsApp.Models.HealthTip
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Здравни съвети</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Category</li>
+            </ol>
+        </nav>
+
+        <article class="card shadow-sm border-0 p-4">
+            <div class="mb-3">
+                <span class="badge bg-info text-dark fs-6">@Model.Category</span>
+                @if (Model.DogBreed != null)
+                {
+                    <a asp-controller="DogBreeds" asp-action="Details" asp-route-id="@Model.DogBreed.Id"
+                       class="badge bg-secondary text-decoration-none fs-6 ms-1">
+                        Порода: @Model.DogBreed.Name
+                    </a>
+                }
+                <span class="text-muted ms-3 small">Публикувано на @Model.PublishedOn.ToString("dd.MM.yyyy")</span>
+            </div>
+
+            <h1 class="fw-bold mb-4">@Model.Title</h1>
+
+            <div class="fs-5 lh-lg text-dark" style="white-space: pre-line;">
+                @Model.Content
+            </div>
+
+            <div class="mt-5 pt-3 border-top">
+                <a asp-action="Index" class="btn btn-outline-secondary">← Назад към всички съвети</a>
+            </div>
+        </article>
+    </div>
+</div>

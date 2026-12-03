@@ -1,0 +1,91 @@
+﻿@model DogBreedsApp.Models.PaginatedList<DogBreedsApp.Models.HealthTip>
+
+@{
+    ViewData["Title"] = "Здравни съвети и грижи";
+    var categories = ViewBag.Categories as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var selectedCategory = ViewBag.SelectedCategory as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">🩺 Здравни съвети и грижи</h1>
+        <p class="text-muted mb-0">Полезни насоки за хранене, груминг, профилактика и обучение на вашето куче.</p>
+    </div>
+</div>
+
+<div class="mb-4 d-flex flex-wrap gap-2">
+    <a asp-action="Index"
+       class="btn @(string.IsNullOrEmpty(selectedCategory) ? "btn-primary" : "btn-outline-primary") btn-sm">
+        Всички категории
+    </a>
+    @foreach (var cat in categories)
+    {
+        <a asp-action="Index" asp-route-category="@cat"
+           class="btn @(selectedCategory == cat ? "btn-primary" : "btn-outline-primary") btn-sm">
+            @cat
+        </a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Няма намерени статии в тази категория.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var tip in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2">
+                            <span class="badge bg-info text-dark">@tip.Category</span>
+                            @if (tip.DogBreed != null)
+                            {
+                                <span class="badge bg-secondary ms-1">@tip.DogBreed.Name</span>
+                            }
+                        </div>
+                        <h5 class="card-title fw-bold">@tip.Title</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            @(tip.Content.Length > 140 ? tip.Content.Substring(0, 140) + "..." : tip.Content)
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                            <small class="text-muted">@tip.PublishedOn.ToString("dd.MM.yyyy")</small>
+                            <a asp-action="Details" asp-route-id="@tip.Id" class="btn btn-sm btn-outline-dark">
+                                Прочети повече →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Пагинация -->
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-category="@selectedCategory"
+                       asp-route-pageNumber="@(Model.PageIndex - 1)">Предишна</a>
+                </li>
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-category="@selectedCategory"
+                           asp-route-pageNumber="@i">@i</a>
+                    </li>
+                }
+                <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-category="@selectedCategory"
+                       asp-route-pageNumber="@(Model.PageIndex + 1)">Следваща</a>
+                </li>
+            </ul>
+        </nav>
+    }
+}
