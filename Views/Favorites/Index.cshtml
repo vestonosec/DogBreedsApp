@@ -1,0 +1,78 @@
+﻿@model IEnumerable<DogBreedsApp.Models.DogBreed>
+
+@{
+    ViewData["Title"] = "Моите любими породи";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold text-primary">
+            <i class="bi bi-heart-fill text-danger me-2"></i>Моите любими породи
+        </h1>
+        <a asp-controller="DogBreeds" asp-action="Index" class="btn btn-outline-primary">
+            Разгледай всички породи
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm border-0 text-center p-5 bg-light">
+            <div class="card-body">
+                <h4 class="text-muted mb-3">Все още нямаш добавени любими породи.</h4>
+                <p class="text-secondary mb-4">Разгледай каталога ни и запази породите, които харесваш най-много!</p>
+                <a asp-controller="DogBreeds" asp-action="Index" class="btn btn-primary px-4">
+                    Към каталога с породи
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var breed in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        @if (!string.IsNullOrEmpty(breed.ImageUrl))
+                        {
+                            <img src="@breed.ImageUrl" class="card-img-top" alt="@breed.Name" style="height: 220px; object-fit: cover;">
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold mb-0">@breed.Name</h5>
+                                @if (breed.BreedGroup != null)
+                                {
+                                    <span class="badge bg-info text-dark">@breed.BreedGroup.Name</span>
+                                }
+                            </div>
+                            <p class="card-text text-muted small flex-grow-1">
+                                <strong>Произход:</strong> @breed.Origin
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <a asp-controller="DogBreeds" asp-action="Details" asp-route-id="@breed.Id" class="btn btn-sm btn-primary">
+                                    Детайли
+                                </a>
+                                <form asp-controller="Favorites" asp-action="Toggle" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="dogBreedId" value="@breed.Id" />
+                                    <input type="hidden" name="returnUrl" value="/Favorites" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Премахни
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
