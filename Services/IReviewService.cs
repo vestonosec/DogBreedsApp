@@ -4,9 +4,8 @@ namespace DogBreedsApp.Services
 {
     public interface IReviewService
     {
-        Task<IEnumerable<Review>> GetReviewsByBreedIdAsync(int dogBreedId);
-        Task AddReviewAsync(int dogBreedId, string userId, string comment, int rating);
-        Task<bool> DeleteReviewAsync(int reviewId, string userId, bool isAdmin);
-        Task<double> GetAverageRatingAsync(int dogBreedId);
+        Task<IEnumerable<Review>> GetReviewsForBreedAsync(int dogBreedId);
+        Task AddReviewAsync(string userId, int dogBreedId, int rating, string comment);
+        Task<bool> DeleteReviewAsync(int reviewId, string userId);
     }
 }
