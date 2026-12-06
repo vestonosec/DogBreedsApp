@@ -50,7 +50,7 @@ namespace DogBreedsApp.Controllers
             return View(breed);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -61,7 +61,7 @@ namespace DogBreedsApp.Controllers
             return View(model);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(DogBreedFormViewModel model)
@@ -77,7 +77,7 @@ namespace DogBreedsApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -91,7 +91,7 @@ namespace DogBreedsApp.Controllers
             return View(model);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, DogBreedFormViewModel model)
@@ -112,7 +112,7 @@ namespace DogBreedsApp.Controllers
             return RedirectToAction(nameof(Details), new { id = model.Id });
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
@@ -125,7 +125,7 @@ namespace DogBreedsApp.Controllers
             return View(breed);
         }
 
-        [Authorize]
+        [Authorize(Roles = "Administrator")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
