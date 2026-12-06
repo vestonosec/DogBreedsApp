@@ -32,7 +32,8 @@ namespace DogBreedsApp.Areas.Admin.Controllers
         {
             var model = new DogBreedFormViewModel
             {
-                BreedGroups = await _breedService.GetBreedGroupSelectListAsync()
+                BreedGroups = await _breedService.GetBreedGroupSelectListAsync(),
+                CareRequirements = await _breedService.GetCareRequirementSelectListAsync()
             };
             return View(model);
         }
@@ -44,6 +45,7 @@ namespace DogBreedsApp.Areas.Admin.Controllers
             if (!ModelState.IsValid)
             {
                 model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+                model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
                 return View(model);
             }
 
@@ -62,6 +64,7 @@ namespace DogBreedsApp.Areas.Admin.Controllers
             }
 
             model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+            model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
             return View(model);
         }
 
@@ -77,6 +80,7 @@ namespace DogBreedsApp.Areas.Admin.Controllers
             if (!ModelState.IsValid)
             {
                 model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+                model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
                 return View(model);
             }
 

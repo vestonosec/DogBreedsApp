@@ -1,0 +1,83 @@
+﻿@model DogBreedFormViewModel
+@{
+    ViewData["Title"] = "Добавяне на порода (Админ)";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Добавяне на нова порода</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-area="Admin" asp-controller="Breeds" asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ShortDescription" class="form-label fw-semibold"></label>
+                            <textarea asp-for="ShortDescription" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Origin" class="form-label fw-semibold"></label>
+                                <input asp-for="Origin" class="form-control" />
+                                <span asp-validation-for="Origin" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="AverageLifespanYears" class="form-label fw-semibold"></label>
+                                <input asp-for="AverageLifespanYears" class="form-control" type="number" />
+                                <span asp-validation-for="AverageLifespanYears" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="EnergyLevel" class="form-label fw-semibold"></label>
+                                <input asp-for="EnergyLevel" class="form-control" type="number" min="1" max="5" />
+                                <span asp-validation-for="EnergyLevel" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageUrl" class="form-label fw-semibold"></label>
+                            <input asp-for="ImageUrl" class="form-control" />
+                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="BreedGroupId" class="form-label fw-semibold"></label>
+                                <select asp-for="BreedGroupId" asp-items="Model.BreedGroups" class="form-select">
+                                    <option value="">-- Изберете група --</option>
+                                </select>
+                                <span asp-validation-for="BreedGroupId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CareRequirementId" class="form-label fw-semibold"></label>
+                                <select asp-for="CareRequirementId" asp-items="Model.CareRequirements" class="form-select">
+                                    <option value="">-- Изберете ниво на грижа --</option>
+                                </select>
+                                <span asp-validation-for="CareRequirementId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-area="Admin" asp-controller="Breeds" asp-action="Index" class="btn btn-secondary">Отказ</a>
+                            <button type="submit" class="btn btn-success">Запази породата</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

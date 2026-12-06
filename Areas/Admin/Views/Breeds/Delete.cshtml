@@ -1,0 +1,32 @@
+﻿@model DogBreedDetailsViewModel
+@{
+    ViewData["Title"] = "Изтриване на порода (Админ)";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Потвърждение за изтриване</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Сигурни ли сте, че искате да изтриете породата <strong>@Model.Name</strong>?</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><strong>Група:</strong> @Model.BreedGroupName</li>
+                        <li class="list-group-item"><strong>Произход:</strong> @Model.Origin</li>
+                        <li class="list-group-item"><strong>Продължителност на живот:</strong> @Model.AverageLifespanYears години</li>
+                    </ul>
+
+                    <form asp-area="Admin" asp-controller="Breeds" asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-area="Admin" asp-controller="Breeds" asp-action="Index" class="btn btn-secondary">Отказ</a>
+                            <button type="submit" class="btn btn-danger">Да, изтрий породата</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
