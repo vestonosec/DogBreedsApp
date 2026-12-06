@@ -1,120 +1,51 @@
-﻿using DogBreedsApp.Services;
-using DogBreedsApp.ViewModels;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿@model IEnumerable<DogBreedFormViewModel>
+@{
+    ViewData["Title"] = "Админ панел - Породи кучета";
+}
 
-namespace DogBreedsApp.Areas.Admin.Controllers
-{
-    [Area("Admin")]
-    [Authorize(Roles = "Administrator")]
-    public class BreedsController : Controller
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-shield-lock text-danger me-2"></i>Администрация на породите</h2>
+        <a asp-area="Admin" asp-controller="Breeds" asp-action="Create" class="btn btn-success">
+            + Добави нова порода
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
     {
-        private readonly IDogBreedService _breedService;
-
-        public BreedsController(IDogBreedService breedService)
-        {
-            _breedService = breedService;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult>
-    Index(string? searchString, int? breedGroupId)
-    {
-    ViewBag.CurrentSearch = searchString;
-    ViewBag.CurrentGroup = breedGroupId;
-    ViewBag.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
-
-    var breeds = await _breedService.GetAllBreedsAsync(searchString, breedGroupId);
-    return View(breeds);
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
     }
 
-    [HttpGet]
-    public async Task<IActionResult>
-        Create()
-        {
-        var model = new DogBreedFormViewModel
-        {
-        BreedGroups = await _breedService.GetBreedGroupSelectListAsync(),
-        CareRequirements = await _breedService.GetCareRequirementSelectListAsync()
-        };
-        return View(model);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult>
-            Create(DogBreedFormViewModel model)
-            {
-            if (!ModelState.IsValid)
-            {
-            model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
-            model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
-            return View(model);
-            }
-
-            await _breedService.CreateBreedAsync(model);
-            TempData["SuccessMessage"] = "Породата беше добавена успешно в каталога!";
-            return RedirectToAction(nameof(Index));
-            }
-
-            [HttpGet]
-            public async Task<IActionResult>
-                Edit(int id)
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0 bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>Име на породата</th>
+                    <th>Произход</th>
+                    <th>Продължителност на живот</th>
+                    <th>Енергия</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
                 {
-                var model = await _breedService.GetBreedForEditAsync(id);
-                if (model == null)
-                {
-                return NotFound();
+                    <tr>
+                        <td class="fw-semibold">@item.Name</td>
+                        <td>@item.Origin</td>
+                        <td>@item.AverageLifespanYears год.</td>
+                        <td>@item.EnergyLevel / 5</td>
+                        <td class="text-end">
+                            <a asp-area="" asp-controller="DogBreeds" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Преглед</a>
+                            <a asp-area="Admin" asp-controller="Breeds" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Редактирай</a>
+                            <a asp-area="Admin" asp-controller="Breeds" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Изтрий</a>
+                        </td>
+                    </tr>
                 }
-
-                model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
-                model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
-                return View(model);
-                }
-
-                [HttpPost]
-                [ValidateAntiForgeryToken]
-                public async Task<IActionResult>
-                    Edit(int id, DogBreedFormViewModel model)
-                    {
-                    if (id != model.Id)
-                    {
-                    return BadRequest();
-                    }
-
-                    if (!ModelState.IsValid)
-                    {
-                    model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
-                    model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
-                    return View(model);
-                    }
-
-                    await _breedService.UpdateBreedAsync(model);
-                    TempData["SuccessMessage"] = "Промените по породата бяха запазени!";
-                    return RedirectToAction(nameof(Index));
-                    }
-
-                    [HttpGet]
-                    public async Task<IActionResult>
-                        Delete(int id)
-                        {
-                        var breed = await _breedService.GetBreedDetailsAsync(id);
-                        if (breed == null)
-                        {
-                        return NotFound();
-                        }
-
-                        return View(breed);
-                        }
-
-                        [HttpPost, ActionName("Delete")]
-                        [ValidateAntiForgeryToken]
-                        public async Task<IActionResult>
-                            DeleteConfirmed(int id)
-                            {
-                            await _breedService.DeleteBreedAsync(id);
-                            TempData["SuccessMessage"] = "Породата беше изтрита успешно!";
-                            return RedirectToAction(nameof(Index));
-                            }
-                            }
-                            }
+            </tbody>
+        </table>
+    </div>
+</div>
