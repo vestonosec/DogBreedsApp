@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Страницата не е намерена (404)";
+}
+
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="display-1 fw-bold text-primary mb-3">404</div>
+            <h2 class="fw-bold mb-3">Опа! Тази страница се е изгубила като кученце в парка.</h2>
+            <p class="text-muted lead mb-4">
+                Страницата или породата, която търсите, не съществува или е била премахната.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                    Начална страница
+                </a>
+                <a asp-controller="DogBreeds" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                    Разгледай породите
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

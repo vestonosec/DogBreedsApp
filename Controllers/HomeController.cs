@@ -23,6 +23,20 @@ namespace DogBreedsApp.Controllers
             return View();
         }
 
+        [Route("Home/StatusCode/{statusCode}")]
+        public IActionResult StatusCodeHandler(int statusCode)
+        {
+            if (statusCode == 404)
+            {
+                return View("NotFound");
+            }
+
+            return View("Error", new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
