@@ -30,6 +30,7 @@ namespace DogBreedsApp.Services
             }
 
             return await query
+                .OrderBy(b => b.Name)
                 .Select(b => new DogBreedFormViewModel
                 {
                     Id = b.Id,
@@ -43,6 +44,58 @@ namespace DogBreedsApp.Services
                     CareRequirementId = b.CareRequirementId
                 })
                 .ToListAsync();
+        }
+
+        public async Task<DogBreedPagedViewModel> GetPagedBreedsAsync(string? searchString = null, int? breedGroupId = null, int page = 1, int pageSize = 3)
+        {
+            if (page < 1) page = 1;
+            if (pageSize < 1) pageSize = 3;
+
+            var query = _context.DogBreeds.AsNoTracking().AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                query = query.Where(b => b.Name.Contains(searchString) || b.ShortDescription.Contains(searchString));
+            }
+
+            if (breedGroupId.HasValue)
+            {
+                query = query.Where(b => b.BreedGroupId == breedGroupId.Value);
+            }
+
+            var totalCount = await query.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+            if (totalPages < 1) totalPages = 1;
+            if (page > totalPages) page = totalPages;
+
+            var breeds = await query
+                .OrderBy(b => b.Name)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(b => new DogBreedFormViewModel
+                {
+                    Id = b.Id,
+                    Name = b.Name,
+                    ShortDescription = b.ShortDescription,
+                    Origin = b.Origin,
+                    AverageLifespanYears = b.AverageLifespanYears,
+                    EnergyLevel = b.EnergyLevel,
+                    ImageUrl = b.ImageUrl,
+                    BreedGroupId = b.BreedGroupId,
+                    CareRequirementId = b.CareRequirementId
+                })
+                .ToListAsync();
+
+            return new DogBreedPagedViewModel
+            {
+                Breeds = breeds,
+                CurrentPage = page,
+                TotalPages = totalPages,
+                TotalCount = totalCount,
+                SearchString = searchString,
+                BreedGroupId = breedGroupId,
+                BreedGroups = await GetBreedGroupSelectListAsync()
+            };
         }
 
         public async Task<DogBreedDetailsViewModel?> GetBreedDetailsAsync(int id)

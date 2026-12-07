@@ -23,14 +23,10 @@ namespace DogBreedsApp.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IActionResult> Index(string? searchString, int? breedGroupId)
+        public async Task<IActionResult> Index(string? searchString, int? breedGroupId, int page = 1)
         {
-            ViewBag.CurrentSearch = searchString;
-            ViewBag.CurrentGroup = breedGroupId;
-            ViewBag.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
-
-            var breeds = await _breedService.GetAllBreedsAsync(searchString, breedGroupId);
-            return View(breeds);
+            var model = await _breedService.GetPagedBreedsAsync(searchString, breedGroupId, page, pageSize: 3);
+            return View(model);
         }
 
         [AllowAnonymous]
@@ -56,7 +52,8 @@ namespace DogBreedsApp.Controllers
         {
             var model = new DogBreedFormViewModel
             {
-                BreedGroups = await _breedService.GetBreedGroupSelectListAsync()
+                BreedGroups = await _breedService.GetBreedGroupSelectListAsync(),
+                CareRequirements = await _breedService.GetCareRequirementSelectListAsync()
             };
             return View(model);
         }
@@ -69,6 +66,7 @@ namespace DogBreedsApp.Controllers
             if (!ModelState.IsValid)
             {
                 model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+                model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
                 return View(model);
             }
 
@@ -88,6 +86,7 @@ namespace DogBreedsApp.Controllers
             }
 
             model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+            model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
             return View(model);
         }
 
@@ -104,6 +103,7 @@ namespace DogBreedsApp.Controllers
             if (!ModelState.IsValid)
             {
                 model.BreedGroups = await _breedService.GetBreedGroupSelectListAsync();
+                model.CareRequirements = await _breedService.GetCareRequirementSelectListAsync();
                 return View(model);
             }
 
