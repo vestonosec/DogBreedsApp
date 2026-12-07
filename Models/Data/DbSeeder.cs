@@ -18,6 +18,7 @@ namespace DogBreedsApp.Data
                     await roleManager.CreateAsync(new IdentityRole(roleName));
                 }
             }
+
             string adminEmail = "admin@dogbreeds.bg";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
 
@@ -34,6 +35,25 @@ namespace DogBreedsApp.Data
                 if (result.Succeeded)
                 {
                     await userManager.AddToRoleAsync(adminUser, "Administrator");
+                }
+            }
+
+            string normalUserEmail = "user@dogbreeds.bg";
+            var normalUser = await userManager.FindByEmailAsync(normalUserEmail);
+
+            if (normalUser == null)
+            {
+                normalUser = new IdentityUser
+                {
+                    UserName = normalUserEmail,
+                    Email = normalUserEmail,
+                    EmailConfirmed = true
+                };
+
+                var result = await userManager.CreateAsync(normalUser, "User123!");
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(normalUser, "User");
                 }
             }
         }

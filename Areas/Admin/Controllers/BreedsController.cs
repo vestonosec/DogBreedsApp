@@ -28,6 +28,13 @@ namespace DogBreedsApp.Areas.Admin.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Statistics()
+        {
+            var breeds = await _breedService.GetAllBreedsAsync();
+            return View(breeds);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Create()
         {
             var model = new DogBreedFormViewModel

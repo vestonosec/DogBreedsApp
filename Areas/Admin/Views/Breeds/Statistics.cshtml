@@ -1,0 +1,94 @@
+﻿@model IEnumerable<DogBreedFormViewModel>
+@{
+    ViewData["Title"] = "Статистика за породите (Админ)";
+    var avgLifespan = Model.Any() ? Math.Round(Model.Average(b => b.AverageLifespanYears), 1) : 0;
+    var avgEnergy = Model.Any() ? Math.Round(Model.Average(b => b.EnergyLevel), 1) : 0;
+    var topOrigin = Model.GroupBy(b => b.Origin).OrderByDescending(g => g.Count()).FirstOrDefault()?.Key ?? "Няма данни";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-bar-chart-line text-primary me-2"></i>Статистика на каталога</h2>
+        <a asp-area="Admin" asp-controller="Breeds" asp-action="Index" class="btn btn-outline-secondary">
+            &larr; Назад към списъка
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-primary h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Общо породи</h6>
+                    <div class="display-5 fw-bold text-primary">@Model.Count()</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-success h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Средна продължителност на живот</h6>
+                    <div class="display-5 fw-bold text-success">@avgLifespan <small class="fs-5">год.</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-warning h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Средно ниво на енергия</h6>
+                    <div class="display-5 fw-bold text-warning">@avgEnergy <small class="fs-5">/ 5</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm border-info h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Най-чест произход</h6>
+                    <div class="h4 fw-bold text-info mt-3">@topOrigin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Сравнение на енергия и продължителност на живота по породи</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="breedsChart" height="110"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(b => b.Name)));
+        const lifespans = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(b => b.AverageLifespanYears)));
+        const energies = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(b => b.EnergyLevel)));
+
+        new Chart(document.getElementById('breedsChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Продължителност на живот (години)',
+                        data: lifespans,
+                        backgroundColor: 'rgba(25, 135, 84, 0.7)'
+                    },
+                    {
+                        label: 'Ниво на енергия (1-5)',
+                        data: energies,
+                        backgroundColor: 'rgba(255, 193, 7, 0.8)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}
