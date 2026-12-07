@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using DogBreedsApp.Models;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DogBreedsApp.Controllers
@@ -28,9 +29,11 @@ namespace DogBreedsApp.Controllers
         {
             if (statusCode == 404)
             {
+                Response.StatusCode = 404;
                 return View("NotFound");
             }
 
+            Response.StatusCode = statusCode;
             return View("Error", new ErrorViewModel
             {
                 RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
@@ -40,7 +43,17 @@ namespace DogBreedsApp.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var exceptionFeature = HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+            if (exceptionFeature != null)
+            {
+                _logger.LogError(exceptionFeature.Error, "Неочаквана грешка на път {Path}", exceptionFeature.Path);
+            }
+
+            Response.StatusCode = 500;
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
     }
 }
